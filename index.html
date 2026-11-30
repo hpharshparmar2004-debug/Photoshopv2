@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adobe Photoshop Master CBT Practice Test (100 Challenging MCQs)</title>
+    <style>
+        :root {
+            --primary-color: #142850;
+            --secondary-color: #27496d;
+            --accent-color: #31a8ff;
+            --bg-gradient: linear-gradient(135deg, #070d19, #0f1c33, #182b4d);
+            --glass-bg: rgba(255, 255, 255, 0.07);
+            --glass-border: rgba(49, 168, 255, 0.22);
+            --text-color: #ffffff;
+            --text-muted: #cbd5e1;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --visited: #ef4444;
+            --not-visited: #64748b;
+            --attempted: #10b981;
+            --current: #31a8ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #070d19;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Glassmorphism Container */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        /* Login Screen */
+        #login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            padding: 20px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 440px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .login-box h1 {
+            font-size: 25px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .login-box p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent-color);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #31a8ff, #0055ff);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(49, 168, 255, 0.35);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(49, 168, 255, 0.55);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Exam Dashboard Layout */
+        #exam-container {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+            height: 100vh;
+        }
+
+        header {
+            background: rgba(7, 13, 25, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-info h2 {
+            font-size: 18px;
+            color: #fff;
+        }
+
+        .header-info span {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .exam-stats-header {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .timer-box {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid var(--danger);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-family: monospace;
+            font-size: 16px;
+            color: #f87171;
+        }
+
+        .main-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Left Examination Pane */
+        .exam-pane {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .question-card {
+            flex: 1;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .question-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 10px;
+        }
+
+        .question-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .question-text {
+            font-size: 17px;
+            line-height: 1.55;
+            margin-bottom: 20px;
+            color: #f3f4f6;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .option-item:hover {
+            background: rgba(49, 168, 255, 0.12);
+            border-color: var(--accent-color);
+        }
+
+        .option-item input {
+            margin-right: 12px;
+            accent-color: var(--accent-color);
+            transform: scale(1.2);
+        }
+
+        .option-item span {
+            font-size: 15px;
+        }
+
+        .exam-controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .control-btn.primary {
+            background: linear-gradient(135deg, #31a8ff, #0055ff);
+            border: none;
+        }
+
+        .control-btn.danger {
+            background: rgba(239, 68, 68, 0.28);
+            border-color: var(--danger);
+        }
+
+        /* Right Palette Pane */
+        .palette-pane {
+            width: 320px;
+            background: rgba(7, 13, 25, 0.72);
+            border-left: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .palette-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .summary-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .summary-badge span:nth-child(2) {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .palette-legend {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 20px;
+            font-size: 11px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .palette-grid-container {
+            flex: 1;
+            overflow-y: auto;
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.25);
+            margin-bottom: 20px;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .palette-btn {
+            aspect-ratio: 1;
+            border-radius: 6px;
+            border: 1px solid var(--glass-border);
+            background: var(--not-visited);
+            color: white;
+            font-weight: bold;
+            font-size: 11px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.1s;
+        }
+
+        .palette-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .palette-btn.not-visited { background: #64748b; }
+        .palette-btn.visited { background: #ef4444; }
+        .palette-btn.attempted { background: #10b981; }
+        .palette-btn.current { border: 2px solid #ffffff; box-shadow: 0 0 10px var(--accent-color); }
+
+        .submit-exam-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Progress Bar */
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--accent-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-box {
+            background: #0f1c33;
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .modal-box h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .modal-box p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-cancel {
+            background: #475569;
+            color: white;
+        }
+
+        .btn-confirm {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Result Dashboard */
+        #result-container {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .result-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .performance-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .perf-excellent { background: rgba(16, 185, 129, 0.2); border: 1px solid var(--success); color: var(--success); }
+        .perf-very-good { background: rgba(49, 168, 255, 0.2); border: 1px solid var(--accent-color); color: var(--accent-color); }
+        .perf-good { background: rgba(245, 158, 11, 0.2); border: 1px solid var(--warning); color: var(--warning); }
+        .perf-average { background: rgba(249, 115, 22, 0.2); border: 1px solid #f97316; color: #fb923c; }
+        .perf-needs-improvement { background: rgba(239, 68, 68, 0.2); border: 1px solid var(--danger); color: var(--danger); }
+
+        .score-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .score-card {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .score-card h4 {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .score-card .value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .review-section {
+            margin-top: 20px;
+        }
+
+        .review-section h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 8px;
+        }
+
+        .review-card {
+            padding: 16px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+        }
+
+        .review-card.correct-item { border-left: 4px solid var(--success); }
+        .review-card.wrong-item { border-left: 4px solid var(--danger); }
+        .review-card.unattempted-item { border-left: 4px solid var(--not-visited); }
+
+        .review-q-text {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .review-meta {
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            color: var(--text-muted);
+        }
+
+        .review-meta span b {
+            color: #fff;
+        }
+
+        .fullscreen-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        @media(max-width: 900px) {
+            .main-content {
+                flex-direction: column;
+            }
+            .palette-pane {
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--glass-border);
+                max-height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="spinner"></div>
+        <h2 style="font-size: 20px; margin-bottom: 8px;">Adobe Photoshop Master CBT</h2>
+        <p style="color: var(--text-muted); font-size: 14px;">Initializing 100 Challenging Questions...</p>
+    </div>
+
+    <!-- Login Container -->
+    <div id="login-container">
+        <div class="login-box glass-card">
+            <h1>Photoshop CBT Portal</h1>
+            <p>Professional Tools, Options Bar & Shortcut Assessment (100 MCQs)</p>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn">Login & Start CBT</button>
+                <div id="login-error" class="error-msg">Invalid Username or Password</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Exam Container -->
+    <div id="exam-container">
+        <header>
+            <div class="header-info">
+                <h2 id="candidate-display">Candidate: -</h2>
+                <span id="exam-title-display">Exam: Adobe Photoshop Master CBT (100 Qs)</span>
+            </div>
+            <div class="exam-stats-header">
+                <button class="fullscreen-btn" onclick="toggleFullscreen()">Fullscreen</button>
+                <div class="timer-box" id="timer-display">45:00</div>
+            </div>
+        </header>
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="main-content">
+            <!-- Left Pane: Questions -->
+            <div class="exam-pane">
+                <div class="question-card glass-card">
+                    <div>
+                        <div class="question-header-row">
+                            <span class="question-title" id="q-number-label">Question No. 1</span>
+                            <span style="font-size: 13px; color: var(--text-muted);" id="q-category-label">Topic: Adobe Photoshop Pro</span>
+                        </div>
+                        <div class="question-text" id="question-text-display">
+                            Loading question text...
+                        </div>
+                        <div class="options-list" id="options-container">
+                            <!-- Options injected dynamically -->
+                        </div>
+                    </div>
+                    <div class="exam-controls">
+                        <button class="control-btn" onclick="handlePrevious()">Previous</button>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="control-btn danger" onclick="handleClearResponse()">Clear Response</button>
+                            <button class="control-btn primary" onclick="handleSaveAndNext()">Save & Next</button>
+                        </div>
+                        <button class="control-btn" onclick="handleNextOnly()">Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Pane: Palette -->
+            <div class="palette-pane">
+                <div class="palette-summary">
+                    <div class="summary-badge">
+                        <span>Attempted</span>
+                        <span id="stat-attempted" style="color: var(--success);">0</span>
+                    </div>
+                    <div class="summary-badge">
+                        <span>Not Attempted</span>
+                        <span id="stat-not-attempted" style="color: var(--danger);">100</span>
+                    </div>
+                    <div class="summary-badge">
+                        <span>Visited</span>
+                        <span id="stat-visited" style="color: var(--warning);">0</span>
+                    </div>
+                    <div class="summary-badge">
+                        <span>Remaining</span>
+                        <span id="stat-remaining">100</span>
+                    </div>
+                </div>
+
+                <div class="palette-legend">
+                    <div class="legend-item"><div class="legend-dot" style="background: #64748b;"></div> Not Visited</div>
+                    <div class="legend-item"><div class="legend-dot" style="background: #ef4444;"></div> Visited</div>
+                    <div class="legend-item"><div class="legend-dot" style="background: #10b981;"></div> Attempted</div>
+                    <div class="legend-item"><div class="legend-dot" style="background: #31a8ff; border: 1px solid #fff;"></div> Current</div>
+                </div>
+
+                <div class="palette-grid-container">
+                    <div class="palette-grid" id="palette-grid">
+                        <!-- Generated via JS -->
+                    </div>
+                </div>
+
+                <button class="submit-exam-btn" onclick="confirmSubmitExam()">Submit CBT</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Confirmation Modal -->
+    <div class="modal-overlay" id="submit-modal">
+        <div class="modal-box">
+            <h3>Submit CBT Assessment?</h3>
+            <p>Are you sure you want to submit your test? You cannot modify responses after submission.</p>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeSubmitModal()">Cancel</button>
+                <button class="btn-confirm" onclick="executeExamSubmission()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Page -->
+    <div id="result-container">
+        <div class="result-header">
+            <h1>Adobe Photoshop CBT Result Dashboard</h1>
+            <p style="color: var(--text-muted);">Tools, Options Bar, Panels & Shortcuts Assessment (100 Questions)</p>
+            <div id="performance-message-badge" class="performance-badge perf-good">Good</div>
+        </div>
+
+        <div class="score-cards-grid">
+            <div class="score-card glass-card">
+                <h4>Total Questions</h4>
+                <div class="value">100</div>
+            </div>
+            <div class="score-card glass-card">
+                <h4>Attempted</h4>
+                <div class="value" id="res-attempted">0</div>
+            </div>
+            <div class="score-card glass-card">
+                <h4>Correct Answers</h4>
+                <div class="value" id="res-correct" style="color: var(--success);">0</div>
+            </div>
+            <div class="score-card glass-card">
+                <h4>Wrong Answers</h4>
+                <div class="value" id="res-wrong" style="color: var(--danger);">0</div>
+            </div>
+            <div class="score-card glass-card">
+                <h4>Final Score</h4>
+                <div class="value" id="res-score" style="color: var(--accent-color);">0 / 100</div>
+            </div>
+            <div class="score-card glass-card">
+                <h4>Percentage</h4>
+                <div class="value" id="res-percentage">0%</div>
+            </div>
+        </div>
+
+        <div class="review-section">
+            <h2>Complete Answer Review (100 Questions)</h2>
+            <div id="review-cards-container">
+                <!-- Dynamically populated answer review list -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 100 Challenging, Non-Repeated Adobe Photoshop MCQs (Tools, Options Bar, Panels & Shortcuts)
+        const MASTER_QUESTIONS_DATABASE = [
+            // --- MOVE, SELECTION & SELECT AND MASK (1-18) ---
+            {
+                question: "With the Move Tool (V) active, what does enabling 'Auto-Select: Layer' versus 'Auto-Select: Group' in the Options bar change when clicking on the canvas?",
+                options: [
+                    "Layer selects the topmost non-transparent layer under the cursor; Group selects the parent layer group containing that layer",
+                    "Layer selects only pixel layers; Group selects only vector shape layers",
+                    "Layer locks the selected layer; Group merges visible layers automatically",
+                    "Layer ignores layer masks; Group applies a clipping mask on click"
+                ],
+                answer: "Layer selects the topmost non-transparent layer under the cursor; Group selects the parent layer group containing that layer"
+            },
+            {
+                question: "Which keyboard shortcut opens the 'Select and Mask' workspace directly from any selection tool?",
+                options: ["Ctrl + Alt + R", "Ctrl + Shift + R", "Alt + Shift + R", "Ctrl + Alt + M"],
+                answer: "Ctrl + Alt + R"
+            },
+            {
+                question: "Inside the Select and Mask workspace, what is the single-key shortcut to cycle forward through View modes (such as Onion Skin, Marching Ants, Overlay)?",
+                options: ["F", "V", "M", "O"],
+                answer: "F"
+            },
+            {
+                question: "Inside Select and Mask, which view mode shortcut switches directly to 'On Layers' preview?",
+                options: ["Y", "K", "X", "J"],
+                answer: "Y"
+            },
+            {
+                question: "In Select and Mask Global Refinements, what does increasing the 'Shift Edge' slider toward a negative percentage primarily accomplish?",
+                options: [
+                    "Contracts the selection boundary inward to trim color fringing or haloing",
+                    "Increases edge feather radius across the entire mask",
+                    "Converts soft-edged hair strands into hard vector paths",
+                    "Expands transparent pixels into adjacent opaque areas"
+                ],
+                answer: "Contracts the selection boundary inward to trim color fringing or haloing"
+            },
+            {
+                question: "In the Magic Wand Tool Options bar, what does the 'Tolerance' value (0–255) determine?",
+                options: [
+                    "How similar in color or tonal value adjacent pixels must be to get included in the selection",
+                    "The maximum pixel feathering applied to the marching ants border",
+                    "The opacity percentage of the resulting layer mask",
+                    "The brush hardness used when expanding the selection"
+                ],
+                answer: "How similar in color or tonal value adjacent pixels must be to get included in the selection"
+            },
+            {
+                question: "When using the Magic Wand Tool, what does unchecking 'Contiguous' in the Options bar do?",
+                options: [
+                    "Selects matching pixels anywhere in the image, even if separated by non-matching pixels",
+                    "Restricts selection strictly to a single connected island of pixels",
+                    "Samples colors across all visible layers instead of only the active layer",
+                    "Locks the selection border to 90-degree increments"
+                ],
+                answer: "Selects matching pixels anywhere in the image, even if separated by non-matching pixels"
+            },
+            {
+                question: "While dragging with the Magnetic Lasso Tool (L), what happens if you hold down the Alt key and click or drag?",
+                options: [
+                    "Temporarily switches to the Polygonal Lasso (if clicking) or standard freehand Lasso (if dragging)",
+                    "Removes the last placed fastening point one step at a time",
+                    "Closes the selection path immediately back to the origin point",
+                    "Increases frequency and contrast dynamically to 100%"
+                ],
+                answer: "Temporarily switches to the Polygonal Lasso (if clicking) or standard freehand Lasso (if dragging)"
+            },
+            {
+                question: "While using the Magnetic Lasso Tool, which key deletes the most recently placed fastening point?",
+                options: ["Backspace (or Delete)", "Escape", "Tab", "Shift"],
+                answer: "Backspace (or Delete)"
+            },
+            {
+                question: "While using the Polygonal Lasso Tool, what does holding the Shift key while clicking constrain segment angles to?",
+                options: ["Multiples of 45 degrees", "Multiples of 15 degrees", "Exact horizontal or vertical lines only", "Multiples of 30 degrees"],
+                answer: "Multiples of 45 degrees"
+            },
+            {
+                question: "What modifier key combination intersects a new selection with an existing active selection when dragging a marquee or lasso tool?",
+                options: ["Shift + Alt", "Ctrl + Alt", "Shift + Ctrl", "Alt + Tab"],
+                answer: "Shift + Alt"
+            },
+            {
+                question: "How do you nudge an active selection boundary by 10 pixels at a time using the keyboard?",
+                options: ["Shift + Arrow keys", "Ctrl + Arrow keys", "Alt + Arrow keys", "Tab + Arrow keys"],
+                answer: "Shift + Arrow keys"
+            },
+            {
+                question: "Which keyboard shortcut toggles Quick Mask mode on and off?",
+                options: ["Q", "W", "M", "E"],
+                answer: "Q"
+            },
+            {
+                question: "In the Quick Selection Tool (W) Options bar, what does 'Sample All Layers' control?",
+                options: [
+                    "Whether edge detection evaluates composite pixels across all visible layers or only the active layer",
+                    "Whether all layers are automatically grouped into a Smart Object",
+                    "Whether selection feathering is applied globally to every layer",
+                    "Whether background color is sampled as the foreground color"
+                ],
+                answer: "Whether edge detection evaluates composite pixels across all visible layers or only the active layer"
+            },
+            {
+                question: "Which shortcut cycles through tools sharing the 'W' key (such as Object Selection, Quick Selection, and Magic Wand)?",
+                options: ["Shift + W", "Alt + W", "Ctrl + W", "Tab + W"],
+                answer: "Shift + W"
+            },
+            {
+                question: "Which keyboard shortcut loads the RGB composite channel selection or switches channel view to RGB in the Channels panel?",
+                options: ["Ctrl + ~ (Tilde)", "Ctrl + 1", "Ctrl + 0", "Alt + ~"],
+                answer: "Ctrl + ~ (Tilde)"
+            },
+            {
+                question: "In the Marquee Tool Options bar, which 'Style' setting lets you define an exact pixel width and height for a rectangular or elliptical selection?",
+                options: ["Fixed Size", "Fixed Ratio", "Normal", "Constrained Aspect"],
+                answer: "Fixed Size"
+            },
+            {
+                question: "While dragging a Marquee selection from a corner, which key expands the selection outward from its center point?",
+                options: ["Alt", "Shift", "Ctrl", "Caps Lock"],
+                answer: "Alt"
+            },
+
+            // --- CROP, PERSPECTIVE CROP, SLICE & FRAME TOOLS (19-28) ---
+            {
+                question: "In the Crop Tool (C) Options bar, what does 'Delete Cropped Pixels' control?",
+                options: [
+                    "Whether pixels outside the crop box are permanently discarded or retained non-destructively outside the canvas",
+                    "Whether transparent canvas areas are filled with white automatically",
+                    "Whether layer styles scale proportionally during cropping",
+                    "Whether guides are deleted along with outer pixels"
+                ],
+                answer: "Whether pixels outside the crop box are permanently discarded or retained non-destructively outside the canvas"
+            },
+            {
+                question: "Which Crop Tool overlay shortcut cycles through overlay guides (Rule of Thirds, Grid, Diagonal, Golden Ratio) while cropping?",
+                options: ["O", "G", "R", "H"],
+                answer: "O"
+            },
+            {
+                question: "In the Crop Tool Options bar, what does the 'Straighten' tool allow you to do?",
+                options: [
+                    "Draw a line along a tilted horizon or straight edge to automatically level and crop the canvas",
+                    "Align multiple layers along their vertical centers",
+                    "Remove lens barrel distortion from wide-angle photos",
+                    "Convert curved paths into straight line segments"
+                ],
+                answer: "Draw a line along a tilted horizon or straight edge to automatically level and crop the canvas"
+            },
+            {
+                question: "What does enabling 'Content-Aware' in the Crop Tool Options bar do when expanding the canvas beyond existing image bounds?",
+                options: [
+                    "Synthesizes matching image content to fill newly exposed canvas areas",
+                    "Fills exposed canvas areas with the current background swatch color",
+                    "Duplicates the outermost 1-pixel border column outward",
+                    "Creates a clipping mask around the original image boundary"
+                ],
+                answer: "Synthesizes matching image content to fill newly exposed canvas areas"
+            },
+            {
+                question: "Which tool is specifically designed to crop and deskew images with severe perspective keystone distortion by placing four corner pins?",
+                options: ["Perspective Crop Tool", "Crop Tool", "Slice Tool", "Content-Aware Move Tool"],
+                answer: "Perspective Crop Tool"
+            },
+            {
+                question: "What is the primary purpose of the Slice Tool and Slice Select Tool in Photoshop?",
+                options: [
+                    "Dividing an image into rectangular sections for web export and optimization",
+                    "Cutting a raster layer into non-overlapping Smart Objects",
+                    "Extracting vector paths from complex bitmaps",
+                    "Splitting a single layer into RGB color channels"
+                ],
+                answer: "Dividing an image into rectangular sections for web export and optimization"
+            },
+            {
+                question: "Which shortcut toggles between the Slice Tool and Slice Select Tool?",
+                options: ["Shift + C", "Shift + S", "Shift + K", "Alt + C"],
+                answer: "Shift + C"
+            },
+            {
+                question: "What does the Frame Tool (K) allow you to create on the canvas?",
+                options: [
+                    "Placeholder image frames into which photos can be dragged or placed and clipped",
+                    "Animated timeline keyframes for video layers",
+                    "3D bounding boxes for extruded meshes",
+                    "Print bleed and slug guides"
+                ],
+                answer: "Placeholder image frames into which photos can be dragged or placed and clipped"
+            },
+            {
+                question: "What is the keyboard shortcut to commit/confirm a Crop or Free Transform operation?",
+                options: ["Enter (or Return)", "Spacebar", "Tab", "F5"],
+                answer: "Enter (or Return)"
+            },
+            {
+                question: "What is the keyboard shortcut to cancel/abort an active Crop or Free Transform operation?",
+                options: ["Esc", "Ctrl + Z", "Delete", "Alt + Esc"],
+                answer: "Esc"
+            },
+
+            // --- RETOUCHING, HEALING, CLONE, ERASER & BLUR/SHARPEN/SMUDGE (29-48) ---
+            {
+                question: "How does the Spot Healing Brush Tool (J) differ from the standard Healing Brush Tool?",
+                options: [
+                    "Spot Healing samples surrounding pixels automatically without requiring a manually defined Alt-click source point",
+                    "Spot Healing only works on vector shape layers",
+                    "Spot Healing applies permanent Gaussian blur without texture preservation",
+                    "Spot Healing requires a separate pattern swatch for every stroke"
+                ],
+                answer: "Spot Healing samples surrounding pixels automatically without requiring a manually defined Alt-click source point"
+            },
+            {
+                question: "In the Spot Healing Brush Options bar, which 'Type' option is best for removing blemishes or objects adjacent to high-contrast edges or textures?",
+                options: ["Content-Aware", "Create Texture", "Proximity Match", "Normal"],
+                answer: "Content-Aware"
+            },
+            {
+                question: "When using the Healing Brush Tool, what modifier key sets the sampling source point?",
+                options: ["Alt", "Ctrl", "Shift", "Tab"],
+                answer: "Alt"
+            },
+            {
+                question: "In the Healing Brush and Clone Stamp Options bars, what does 'Aligned' do when checked?",
+                options: [
+                    "Keeps the sampling point locked relative to the brush cursor even if you lift and move the cursor",
+                    "Resets the sample point to the exact same origin coordinate on every new stroke",
+                    "Snaps brush strokes strictly to horizontal and vertical axes",
+                    "Aligns the destination layer with the background layer"
+                ],
+                answer: "Keeps the sampling point locked relative to the brush cursor even if you lift and move the cursor"
+            },
+            {
+                question: "In the Clone Stamp (S) and Healing Brush Options bars, which 'Sample' setting lets you heal or clone onto a blank layer using visible pixels from layers underneath?",
+                options: ["Current & Below (or All Layers)", "Current Layer Only", "Adjustment Layers Only", "Merged Smart Object"],
+                answer: "Current & Below (or All Layers)"
+            },
+            {
+                question: "Which tool selects a target area with a marquee and drags it to another region to replace unwanted content while blending texture and lighting?",
+                options: ["Patch Tool", "Color Replacement Tool", "Sponge Tool", "Mixer Brush Tool"],
+                answer: "Patch Tool"
+            },
+            {
+                question: "In the Patch Tool Options bar, what is the difference between 'Source' and 'Destination' patch modes?",
+                options: [
+                    "Source patches the selected area using content dragged from elsewhere; Destination copies the selected area onto another spot",
+                    "Source works only on text; Destination works only on shapes",
+                    "Source erases pixels; Destination duplicates layers",
+                    "Source uses foreground color; Destination uses background color"
+                ],
+                answer: "Source patches the selected area using content dragged from elsewhere; Destination copies the selected area onto another spot"
+            },
+            {
+                question: "Which tool moves or extends a selected object to a new location and automatically fills the vacated area with surrounding pixels?",
+                options: ["Content-Aware Move Tool", "Smudge Tool", "Dodge Tool", "Magic Eraser Tool"],
+                answer: "Content-Aware Move Tool"
+            },
+            {
+                question: "In the Content-Aware Move Tool Options bar, what does the 'Move' mode do compared to the 'Extend' mode?",
+                options: [
+                    "Move relocates the selection and heals the hole left behind; Extend duplicates/stretches the selection while blending edges",
+                    "Move rotates the selection by 90 degrees; Extend scales it to 200%",
+                    "Move converts pixels to grayscale; Extend saturates colors",
+                    "Move creates a clipping mask; Extend flattens layers"
+                ],
+                answer: "Move relocates the selection and heals the hole left behind; Extend duplicates/stretches the selection while blending edges"
+            },
+            {
+                question: "Which tool reduces red-eye reflections in flash portraits by replacing red pupils while preserving luminance and texture?",
+                options: ["Red Eye Tool", "Color Sampler Tool", "Eyedropper Tool", "Burn Tool"],
+                answer: "Red Eye Tool"
+            },
+            {
+                question: "On Windows, which live brush-adjustment drag shortcut changes brush size horizontally and brush hardness vertically?",
+                options: ["Alt + Right-Click and drag left/right or up/down", "Ctrl + Click and drag", "Shift + Right-Click and drag", "Alt + Ctrl + Click and drag"],
+                answer: "Alt + Right-Click and drag left/right or up/down"
+            },
+            {
+                question: "Which keyboard shortcuts decrease and increase brush diameter by standard increments?",
+                options: ["[ and ]", "- and =", ", and .", "; and '"],
+                answer: "[ and ]"
+            },
+            {
+                question: "Which keyboard shortcuts decrease and increase brush hardness by 25% increments?",
+                options: ["Shift + [ and Shift + ]", "Alt + [ and Alt + ]", "Ctrl + [ and Ctrl + ]", "Shift + - and Shift + ="],
+                answer: "Shift + [ and Shift + ]"
+            },
+            {
+                question: "In the Brush Tool (B) Options bar, what does the 'Airbrush' toggle button do?",
+                options: [
+                    "Causes paint to build up continuously while holding the mouse button stationary",
+                    "Limits brush strokes strictly to straight lines",
+                    "Applies random color jitter on every pixel",
+                    "Turns the brush into a smudge finger"
+                ],
+                answer: "Causes paint to build up continuously while holding the mouse button stationary"
+            },
+            {
+                question: "What does the 'Flow' percentage in the Brush Options bar represent compared to 'Opacity'?",
+                options: [
+                    "Flow controls how quickly paint is applied per dab/stroke buildup; Opacity sets maximum transparency of the stroke",
+                    "Flow sets brush spacing; Opacity sets brush angle",
+                    "Flow controls hardness; Opacity controls roundness",
+                    "Flow sets color saturation; Opacity sets hue shift"
+                ],
+                answer: "Flow controls how quickly paint is applied per dab/stroke buildup; Opacity sets maximum transparency of the stroke"
+            },
+            {
+                question: "Which painting tool simulates real-world wet paint mixing, reservoir load, and drying on the canvas?",
+                options: ["Mixer Brush Tool", "Pencil Tool", "History Brush Tool", "Gradient Tool"],
+                answer: "Mixer Brush Tool"
+            },
+            {
+                question: "In the Mixer Brush Options bar, what does 'Load the brush' (or 'Clean the brush') control?",
+                options: [
+                    "Whether the brush loads paint from the canvas/swatch or clears accumulated paint",
+                    "Whether custom ABR brush presets are imported",
+                    "Whether layer masks are inverted",
+                    "Whether undo history is cleared"
+                ],
+                answer: "Whether the brush loads paint from the canvas/swatch or clears accumulated paint"
+            },
+            {
+                question: "Which tool paints using data from a selected state or snapshot in the History panel?",
+                options: ["History Brush Tool", "Art History Brush Tool", "Eraser Tool", "Clone Stamp Tool"],
+                answer: "History Brush Tool"
+            },
+            {
+                question: "How does the Art History Brush Tool differ from the standard History Brush Tool?",
+                options: [
+                    "It paints using historical state data with stylized, painterly strokes and area/tolerance controls",
+                    "It only works on 32-bit HDR images",
+                    "It erases layers to transparency instead of restoring history",
+                    "It edits vector anchor points"
+                ],
+                answer: "It paints using historical state data with stylized, painterly strokes and area/tolerance controls"
+            },
+            {
+                question: "In the Eraser Tool (E) Options bar, which mode makes the eraser behave like the Pencil tool with hard, un-antialiased edges?",
+                options: ["Pencil", "Brush", "Block", "Soft"],
+                answer: "Pencil"
+            },
+
+            // --- DODGE, BURN, SPONGE, BLUR, SHARPEN & SMUDGE (49-56) ---
+            {
+                question: "Which tool lightens specific areas of an image based on tonal range?",
+                options: ["Dodge Tool (O)", "Burn Tool (O)", "Sponge Tool (O)", "Smudge Tool"],
+                answer: "Dodge Tool (O)"
+            },
+            {
+                question: "Which tool darkens specific areas of an image while preserving tonal range?",
+                options: ["Burn Tool (O)", "Dodge Tool (O)", "Eraser Tool (E)", "Blur Tool"],
+                answer: "Burn Tool (O)"
+            },
+            {
+                question: "In the Dodge and Burn Options bars, which 'Range' options can you target?",
+                options: [
+                    "Shadows, Midtones, and Highlights",
+                    "Reds, Greens, and Blues only",
+                    "Foreground, Background, and Transparent",
+                    "Inner, Outer, and Center"
+                ],
+                answer: "Shadows, Midtones, and Highlights"
+            },
+            {
+                question: "In the Dodge and Burn Options bars, what does 'Exposure' control?",
+                options: [
+                    "The strength or intensity of the lightening or darkening effect applied per stroke",
+                    "The camera ISO metadata of the raw file",
+                    "The canvas color profile gamma",
+                    "The blur radius in pixels"
+                ],
+                answer: "The strength or intensity of the lightening or darkening effect applied per stroke"
+            },
+            {
+                question: "Which tool alters color saturation (or desaturates to grayscale in Desaturate mode) within painted strokes?",
+                options: ["Sponge Tool (O)", "Dodge Tool", "Eyedropper Tool", "Magic Wand Tool"],
+                answer: "Sponge Tool (O)"
+            },
+            {
+                question: "Which tool softens hard edges or reduces detail by averaging neighboring pixel values?",
+                options: ["Blur Tool", "Sharpen Tool", "Smudge Tool", "Dodge Tool"],
+                answer: "Blur Tool"
+            },
+            {
+                question: "Which tool increases contrast between adjacent pixels to make edges appear crisper?",
+                options: ["Sharpen Tool", "Blur Tool", "Smudge Tool", "Eraser Tool"],
+                answer: "Sharpen Tool"
+            },
+            {
+                question: "Which tool pushes pixels along the direction of your stroke as if dragging a finger through wet paint?",
+                options: ["Smudge Tool", "Blur Tool", "Sponge Tool", "Color Sampler Tool"],
+                answer: "Smudge Tool"
+            },
+
+            // --- PEN, PATH SELECTION, SHAPE & TYPE TOOLS (57-74) ---
+            {
+                question: "Which keyboard shortcut converts a vector work path in Photoshop into an active pixel selection?",
+                options: ["Ctrl + Enter (on Windows)", "Ctrl + Shift + Enter", "Alt + Enter", "Shift + Enter"],
+                answer: "Ctrl + Enter (on Windows)"
+            },
+            {
+                question: "With the Pen Tool (P) active, which modifier key temporarily switches to the Direct Selection Tool (white arrow) to adjust individual anchor points or direction handles?",
+                options: ["Ctrl", "Shift", "Tab", "Caps Lock"],
+                answer: "Ctrl"
+            },
+            {
+                question: "With the Pen Tool (P) active, which modifier key temporarily switches to the Convert Point Tool to break or reshape direction handles?",
+                options: ["Alt", "Shift", "Ctrl", "Tab"],
+                answer: "Alt"
+            },
+            {
+                question: "How does the Curvature Pen Tool differ in workflow from the standard Pen Tool when creating curves?",
+                options: [
+                    "You click to place points and drag segments to bend smooth curves automatically without manually dragging Bézier handles",
+                    "It draws only straight polygon segments with sharp corners",
+                    "It requires rasterizing the layer before drawing paths",
+                    "It only creates closed elliptical shapes"
+                ],
+                answer: "You click to place points and drag segments to bend smooth curves automatically without manually dragging Bézier handles"
+            },
+            {
+                question: "Which tool selects an entire vector path or shape at once when clicked?",
+                options: ["Path Selection Tool (A - black arrow)", "Direct Selection Tool (A - white arrow)", "Freeform Pen Tool", "Type Tool"],
+                answer: "Path Selection Tool (A - black arrow)"
+            },
+            {
+                question: "In the Shape Tool Options bar, what are the three primary 'Tool Mode' choices?",
+                options: [
+                    "Shape, Path, and Pixels",
+                    "Fill, Stroke, and Mask",
+                    "Normal, Multiply, and Screen",
+                    "Vector, Raster, and Smart"
+                ],
+                answer: "Shape, Path, and Pixels"
+            },
+            {
+                question: "While dragging a Shape tool (such as Rectangle or Ellipse), what does holding Shift + Alt simultaneously do?",
+                options: [
+                    "Draws a constrained square or circle outward from the center point",
+                    "Draws a free-form non-proportional shape from the corner",
+                    "Duplicates the shape layer continuously",
+                    "Opens the Layer Style dialog box"
+                ],
+                answer: "Draws a constrained square or circle outward from the center point"
+            },
+            {
+                question: "In the Rectangle Tool Options bar, what do the corner radius controls with the link icon allow you to do?",
+                options: [
+                    "Set uniform corner radii for all four corners or unlink to customize each corner independently",
+                    "Round only the stroke width while keeping corners sharp",
+                    "Convert rounded rectangles into 3D extrusions",
+                    "Lock canvas aspect ratio"
+                ],
+                answer: "Set uniform corner radii for all four corners or unlink to customize each corner independently"
+            },
+            {
+                question: "Which tool creates a selection outline in the shape of text rather than an editable text layer?",
+                options: ["Horizontal Type Mask Tool (or Vertical Type Mask Tool)", "Horizontal Type Tool", "Path Selection Tool", "Pen Tool"],
+                answer: "Horizontal Type Mask Tool (or Vertical Type Mask Tool)"
+            },
+            {
+                question: "Which keyboard shortcut commits text edits when typing inside a point or paragraph text layer?",
+                options: ["Ctrl + Enter (on numeric keypad or Ctrl+Enter)", "Tab", "Alt + Enter", "Shift + Esc"],
+                answer: "Ctrl + Enter (on numeric keypad or Ctrl+Enter)"
+            },
+            {
+                question: "Which keyboard shortcut cancels text entry and discards uncommitted changes on a type layer?",
+                options: ["Esc", "Ctrl + Z", "Backspace", "Delete"],
+                answer: "Esc"
+            },
+            {
+                question: "What shortcut opens the Character panel for fine-tuning tracking, kerning, leading, and baseline shift?",
+                options: ["Ctrl + T (when editing or via Window > Character)", "Ctrl + Shift + T", "Alt + T", "Shift + F7"],
+                answer: "Ctrl + T (when editing or via Window > Character)"
+            },
+            {
+                question: "In typography, what is the difference between 'Kerning' and 'Tracking'?",
+                options: [
+                    "Kerning adjusts spacing between a specific pair of characters; Tracking adjusts uniform spacing across a range of letters",
+                    "Kerning changes font size; Tracking changes line height",
+                    "Kerning sets paragraph alignment; Tracking sets text color",
+                    "Kerning applies italics; Tracking applies underline"
+                ],
+                answer: "Kerning adjusts spacing between a specific pair of characters; Tracking adjusts uniform spacing across a range of letters"
+            },
+            {
+                question: "What does 'Leading' control in typography?",
+                options: [
+                    "Vertical line spacing between baselines of consecutive lines of text",
+                    "Horizontal space between two individual letters",
+                    "The left margin indent of a paragraph",
+                    "The slant angle of italic characters"
+                ],
+                answer: "Vertical line spacing between baselines of consecutive lines of text"
+            },
+            {
+                question: "What is the difference between Point Type and Paragraph Type in Photoshop?",
+                options: [
+                    "Point Type starts on a single click and grows horizontally/line-by-line; Paragraph Type is bounded by a dragged box that wraps text automatically",
+                    "Point Type uses vector fonts; Paragraph Type uses bitmap fonts",
+                    "Point Type cannot be transformed; Paragraph Type cannot be colored",
+                    "Point Type supports multiple columns; Paragraph Type supports only one line"
+                ],
+                answer: "Point Type starts on a single click and grows horizontally/line-by-line; Paragraph Type is bounded by a dragged box that wraps text automatically"
+            },
+            {
+                question: "Which command converts a Type layer into editable vector outlines/shape layers?",
+                options: ["Type > Convert to Shape", "Layer > Rasterize > Type", "Filter > Convert for Smart Filters", "Select > Color Range"],
+                answer: "Type > Convert to Shape"
+            },
+            {
+                question: "What happens if you select 'Layer > Rasterize > Type' on a text layer?",
+                options: [
+                    "The text becomes permanent bitmap pixels and can no longer be edited as text with the Type tool",
+                    "The text converts into scalable Bézier vector paths",
+                    "The font size locks to 12 pt",
+                    "A Smart Object is automatically created"
+                ],
+                answer: "The text becomes permanent bitmap pixels and can no longer be edited as text with the Type tool"
+            },
+            {
+                question: "Which Type tool option bends text into preset shapes such as Arc, Wave, Flag, or Arch?",
+                options: ["Warp Text (in the Options bar)", "Text Orientation", "Anti-aliasing Method", "Paragraph Alignment"],
+                answer: "Warp Text (in the Options bar)"
+            },
+
+            // --- EYEDROPPER, COLOR SAMPLER, RULER, COUNT & GRADIENT/PAINT BUCKET (75-86) ---
+            {
+                question: "In the Eyedropper Tool (I) Options bar, what does 'Sample Size: 5 by 5 Average' do?",
+                options: [
+                    "Averages the color values of a 5x5 pixel square around the click point to avoid single-pixel noise",
+                    "Measures a 5x5 inch area on the canvas",
+                    "Creates 5 color swatches simultaneously in the Swatches panel",
+                    "Samples colors from 5 separate open documents"
+                ],
+                answer: "Averages the color values of a 5x5 pixel square around the click point to avoid single-pixel noise"
+            },
+            {
+                question: "What does the Color Sampler Tool (grouped with Eyedropper) place on the canvas?",
+                options: [
+                    "Up to 10 numbered reference pins that display live RGB/CMYK/Lab readouts in the Info panel",
+                    "Permanent color dots printed on the final image",
+                    "Vector anchor points along a path",
+                    "Grid intersection markers"
+                ],
+                answer: "Up to 10 numbered reference pins that display live RGB/CMYK/Lab readouts in the Info panel"
+            },
+            {
+                question: "What does the 'Straighten Layer' button in the Ruler Tool Options bar do after you drag a ruler line along a tilted object?",
+                options: [
+                    "Rotates and levels the active layer based on the angle of the measured ruler line",
+                    "Measures exact pixel distance and displays it in the Properties panel",
+                    "Deletes pixels outside the ruler line",
+                    "Converts the ruler line into a guide"
+                ],
+                answer: "Rotates and levels the active layer based on the angle of the measured ruler line"
+            },
+            {
+                question: "What is the purpose of the Count Tool (grouped with Eyedropper/Ruler)?",
+                options: [
+                    "Places numbered markers on image features and tracks the total count in the Options bar and Info panel",
+                    "Counts total layers in the Layers panel",
+                    "Measures file size in megabytes",
+                    "Counts words in text layers"
+                ],
+                answer: "Places numbered markers on image features and tracks the total count in the Options bar and Info panel"
+            },
+            {
+                question: "Which keyboard shortcut swaps the Foreground and Background color swatches?",
+                options: ["X", "D", "Shift + X", "Alt + D"],
+                answer: "X"
+            },
+            {
+                question: "Which keyboard shortcut resets Foreground and Background colors to default black and white?",
+                options: ["D", "X", "Ctrl + D", "Alt + X"],
+                answer: "D"
+            },
+            {
+                question: "Which keyboard shortcut fills the active selection or layer with the Foreground color?",
+                options: ["Alt + Backspace (Alt + Delete)", "Ctrl + Backspace", "Shift + Backspace", "Ctrl + Shift + F"],
+                answer: "Alt + Backspace (Alt + Delete)"
+            },
+            {
+                question: "Which keyboard shortcut fills the active selection or layer with the Background color?",
+                options: ["Ctrl + Backspace (Ctrl + Delete)", "Alt + Backspace", "Shift + Delete", "Alt + Shift + Backspace"],
+                answer: "Ctrl + Backspace (Ctrl + Delete)"
+            },
+            {
+                question: "Which keyboard shortcut opens the 'Fill' dialog box (offering Foreground, Background, Content-Aware, Pattern, etc.)?",
+                options: ["Shift + F5", "Ctrl + F5", "Alt + F5", "Shift + F6"],
+                answer: "Shift + F5"
+            },
+            {
+                question: "Which keyboard shortcut opens the 'Feather Selection' dialog box?",
+                options: ["Shift + F6", "Shift + F5", "Ctrl + F6", "Alt + F6"],
+                answer: "Shift + F6"
+            },
+            {
+                question: "In the Gradient Tool (G) Options bar, which gradient type radiates colors outward in a circular pattern from the starting point?",
+                options: ["Radial Gradient", "Linear Gradient", "Angle Gradient", "Reflected Gradient"],
+                answer: "Radial Gradient"
+            },
+            {
+                question: "In the Paint Bucket Tool (G) Options bar, what does selecting 'Pattern' instead of 'Foreground' allow you to fill with?",
+                options: [
+                    "A repeating pattern preset chosen from the pattern picker",
+                    "A smooth multi-stop linear gradient",
+                    "Content-aware synthesized pixels",
+                    "A transparent alpha channel"
+                ],
+                answer: "A repeating pattern preset chosen from the pattern picker"
+            },
+
+            // --- LAYERS, MASKS, BLEND MODES & GENERAL SHORTCUTS (87-100) ---
+            {
+                question: "Which keyboard shortcut creates a new empty layer directly above the currently selected layer?",
+                options: ["Ctrl + Shift + N", "Ctrl + N", "Alt + Ctrl + N", "Shift + N"],
+                answer: "Ctrl + Shift + N"
+            },
+            {
+                question: "Which keyboard shortcut duplicates the selected layer or selection onto a new layer?",
+                options: ["Ctrl + J", "Ctrl + D", "Ctrl + Shift + J", "Alt + J"],
+                answer: "Ctrl + J"
+            },
+            {
+                question: "Which keyboard shortcut cuts the active selection onto a brand-new layer?",
+                options: ["Ctrl + Shift + J", "Ctrl + J", "Ctrl + X", "Alt + Shift + J"],
+                answer: "Ctrl + Shift + J"
+            },
+            {
+                question: "Which keyboard shortcut groups selected layers into a Layer Group/Folder?",
+                options: ["Ctrl + G", "Ctrl + Shift + G", "Ctrl + E", "Alt + G"],
+                answer: "Ctrl + G"
+            },
+            {
+                question: "Which keyboard shortcut ungroups a selected Layer Group?",
+                options: ["Ctrl + Shift + G", "Ctrl + G", "Alt + Shift + G", "Ctrl + Alt + G"],
+                answer: "Ctrl + Shift + G"
+            },
+            {
+                question: "Which keyboard shortcut merges selected layers down into a single layer?",
+                options: ["Ctrl + E", "Ctrl + Shift + E", "Ctrl + Alt + E", "Alt + E"],
+                answer: "Ctrl + E"
+            },
+            {
+                question: "Which keyboard shortcut creates a 'stamp visible' merged copy of all visible layers onto a new top layer?",
+                options: ["Ctrl + Shift + Alt + E", "Ctrl + Shift + E", "Ctrl + E", "Alt + Shift + E"],
+                answer: "Ctrl + Shift + Alt + E"
+            },
+            {
+                question: "Which keyboard shortcut creates or toggles a Clipping Mask between the active layer and the layer directly below it?",
+                options: ["Ctrl + Alt + G", "Ctrl + Shift + G", "Alt + G", "Ctrl + G"],
+                answer: "Ctrl + Alt + G"
+            },
+            {
+                question: "When a Layer Mask is selected, which shortcut temporarily disables/enables the layer mask so you can view the unmasked layer?",
+                options: ["Shift + Click on the Layer Mask thumbnail", "Alt + Click on the Layer Mask thumbnail", "Ctrl + Click on the Layer Mask thumbnail", "Double-click on the Layer Mask thumbnail"],
+                answer: "Shift + Click on the Layer Mask thumbnail"
+            },
+            {
+                question: "When viewing a Layer Mask directly on the canvas (rubylith view), which modifier key + click on the Layer Mask thumbnail triggers this?",
+                options: ["Alt + Click on the Layer Mask thumbnail", "Shift + Click on the Layer Mask thumbnail", "Ctrl + Click on the Layer Mask thumbnail", "Tab + Click on the Layer Mask thumbnail"],
+                answer: "Alt + Click on the Layer Mask thumbnail"
+            },
+            {
+                question: "In Blend Modes, how does 'Multiply' affect pixel values compared to 'Screen'?",
+                options: [
+                    "Multiply darkens by multiplying base and blend values (white becomes transparent); Screen lightens by inverting, multiplying, and inverting (black becomes transparent)",
+                    "Multiply lightens shadows; Screen darkens highlights",
+                    "Both Multiply and Screen only affect saturation without changing brightness",
+                    "Multiply works only on text layers; Screen works only on shape layers"
+                ],
+                answer: "Multiply darkens by multiplying base and blend values (white becomes transparent); Screen lightens by inverting, multiplying, and inverting (black becomes transparent)"
+            },
+            {
+                question: "With a brush or painting tool active, which keyboard shortcut cycles forward through layer/tool Blend Modes?",
+                options: ["Shift + + (Plus) / Shift + - (Minus)", "Ctrl + + / Ctrl + -", "Alt + + / Alt + -", "Tab + + / Tab + -"],
+                answer: "Shift + + (Plus) / Shift + - (Minus)"
+            },
+            {
+                question: "Which keyboard shortcut opens the Free Transform bounding box around the active layer or selection?",
+                options: ["Ctrl + T", "Ctrl + Shift + T", "Alt + T", "Ctrl + Alt + T"],
+                answer: "Ctrl + T"
+            },
+            {
+                question: "Which keyboard shortcut opens the Camera Raw filter on a layer or Smart Object?",
+                options: ["Ctrl + Shift + A", "Ctrl + Alt + A", "Alt + Shift + A", "Ctrl + R"],
+                answer: "Ctrl + Shift + A"
+            }
+        ];
+
+        // Allowed Users
+        const VALID_USERS = {
+            "pspro": "100",
+            "photoshop": "2026"
+        };
+
+        // Application State Variables
+        let loggedInUser = null;
+        let examQuestions = []; // Shuffled 100 questions with shuffled options
+        let currentQuestionIndex = 0;
+        let userAnswers = {}; // Stores selected option text per question index (0-99)
+        let visitedQuestions = new Set();
+        let examTimerInterval = null;
+        let timeRemainingSeconds = 45 * 60; // 45 minutes
+        let examSubmitted = false;
+
+        // Initialize Loading Screen & Event Listeners
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loading-screen');
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => loadingScreen.style.display = 'none', 500);
+            }, 1000);
+
+            setupSecurityControls();
+        });
+
+        // Security Controls (Deterrents)
+        function setupSecurityControls() {
+            document.addEventListener('contextmenu', e => e.preventDefault());
+            document.addEventListener('keydown', e => {
+                if (e.key === 'F12' || 
+                    (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i')) || 
+                    (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S'))) {
+                    e.preventDefault();
+                    alert("Developer tools and shortcuts are disabled during the CBT.");
+                }
+            });
+
+            window.addEventListener('beforeunload', e => {
+                if (loggedInUser && !examSubmitted) {
+                    e.preventDefault();
+                    e.returnValue = '';
+                }
+            });
+        }
+
+        // Login Handler
+        function handleLogin(event) {
+            event.preventDefault();
+            const userField = document.getElementById('username').value.trim();
+            const passField = document.getElementById('password').value;
+            const errorMsg = document.getElementById('login-error');
+
+            if (VALID_USERS[userField] && VALID_USERS[userField] === passField) {
+                loggedInUser = userField;
+                errorMsg.style.display = 'none';
+                
+                // Initialize Exam Session
+                initializeExamSession();
+
+                // Switch UI
+                document.getElementById('login-container').style.display = 'none';
+                document.getElementById('exam-container').style.display = 'flex';
+
+                // Start Timer
+                startExamTimer();
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // Fisher-Yates Shuffle Helper
+        function shuffleArray(array) {
+            let arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize Randomized Exam Session
+        function initializeExamSession() {
+            // Shuffle all 100 questions from MASTER_QUESTIONS_DATABASE
+            const shuffledMaster = shuffleArray(MASTER_QUESTIONS_DATABASE);
+            
+            examQuestions = shuffledMaster.map((q) => {
+                const shuffledOpts = shuffleArray(q.options);
+                return {
+                    question: q.question,
+                    options: shuffledOpts,
+                    answer: q.answer
+                };
+            });
+
+            // Set Header Details
+            document.getElementById('candidate-display').innerText = `Candidate: ${loggedInUser.toUpperCase()}`;
+
+            // Initialize Palette Grid
+            buildQuestionPalette();
+
+            // Load First Question
+            loadQuestion(0);
+        }
+
+        // Build Question Palette UI (1 to 100)
+        function buildQuestionPalette() {
+            const grid = document.getElementById('palette-grid');
+            grid.innerHTML = '';
+            for (let i = 0; i < 100; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'palette-btn not-visited';
+                btn.id = `palette-btn-${i}`;
+                btn.innerText = i + 1;
+                btn.onclick = () => jumpToQuestion(i);
+                grid.appendChild(btn);
+            }
+            updatePaletteStats();
+        }
+
+        // Load Question into UI
+        function loadQuestion(index) {
+            currentQuestionIndex = index;
+            visitedQuestions.add(index);
+
+            const q = examQuestions[index];
+            document.getElementById('q-number-label').innerText = `Question No. ${index + 1} of 100`;
+            document.getElementById('question-text-display').innerText = q.question;
+
+            // Render Options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const isChecked = userAnswers[index] === opt;
+                const optDiv = document.createElement('label');
+                optDiv.className = 'option-item';
+                optDiv.innerHTML = `
+                    <input type="radio" name="exam-option" value="${escapeHtml(opt)}" ${isChecked ? 'checked' : ''} onchange="selectAnswer(${index}, '${escapeHtml(opt).replace(/'/g, "\\'")}')">
+                    <span>${opt}</span>
+                `;
+                optionsContainer.appendChild(optDiv);
+            });
+
+            updatePaletteVisuals();
+            updateProgressBar();
+        }
+
+        // Escape HTML to prevent injection bugs in options
+        function escapeHtml(text) {
+            return text.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        // Save selected answer immediately
+        function selectAnswer(qIndex, selectedOpt) {
+            userAnswers[qIndex] = selectedOpt;
+            updatePaletteVisuals();
+            updatePaletteStats();
+        }
+
+        // Navigation Functions
+        function handlePrevious() {
+            if (currentQuestionIndex > 0) {
+                loadQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        function handleNextOnly() {
+            if (currentQuestionIndex < 99) {
+                loadQuestion(currentQuestionIndex + 1);
+            }
+        }
+
+        function handleSaveAndNext() {
+            if (currentQuestionIndex < 99) {
+                loadQuestion(currentQuestionIndex + 1);
+            } else {
+                alert("This is the last question.");
+            }
+        }
+
+        function handleClearResponse() {
+            delete userAnswers[currentQuestionIndex];
+            loadQuestion(currentQuestionIndex);
+        }
+
+        function jumpToQuestion(index) {
+            loadQuestion(index);
+        }
+
+        // Update Palette Colors & Stats
+        function updatePaletteVisuals() {
+            for (let i = 0; i < 100; i++) {
+                const btn = document.getElementById(`palette-btn-${i}`);
+                if (!btn) continue;
+
+                btn.className = 'palette-btn';
+
+                if (i === currentQuestionIndex) {
+                    btn.classList.add('current');
+                }
+
+                if (userAnswers[i] !== undefined) {
+                    btn.classList.add('attempted');
+                } else if (visitedQuestions.has(i)) {
+                    btn.classList.add('visited');
+                } else {
+                    btn.classList.add('not-visited');
+                }
+            }
+            updatePaletteStats();
+        }
+
+        function updatePaletteStats() {
+            let attemptedCount = Object.keys(userAnswers).length;
+            let visitedCount = visitedQuestions.size;
+            let notAttemptedCount = 100 - attemptedCount;
+            let remainingCount = 100 - attemptedCount;
+
+            document.getElementById('stat-attempted').innerText = attemptedCount;
+            document.getElementById('stat-not-attempted').innerText = notAttemptedCount;
+            document.getElementById('stat-visited').innerText = visitedCount;
+            document.getElementById('stat-remaining').innerText = remainingCount;
+        }
+
+        // Progress Bar
+        function updateProgressBar() {
+            const progressPercentage = ((currentQuestionIndex + 1) / 100) * 100;
+            document.getElementById('progress-fill').style.width = `${progressPercentage}%`;
+        }
+
+        // Timer Logic
+        function startExamTimer() {
+            examTimerInterval = setInterval(() => {
+                if (timeRemainingSeconds <= 0) {
+                    clearInterval(examTimerInterval);
+                    alert("Time is up! Your CBT will be submitted automatically.");
+                    executeExamSubmission();
+                    return;
+                }
+
+                timeRemainingSeconds--;
+                const minutes = Math.floor(timeRemainingSeconds / 60);
+                const seconds = timeRemainingSeconds % 60;
+                document.getElementById('timer-display').innerText = 
+                    `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            }, 1000);
+        }
+
+        // Fullscreen Toggle API
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log("Fullscreen unavailable:", err);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Submit Confirmation Modal
+        function confirmSubmitExam() {
+            document.getElementById('submit-modal').style.display = 'flex';
+        }
+
+        function closeSubmitModal() {
+            document.getElementById('submit-modal').style.display = 'none';
+        }
+
+        // Execute Exam Submission & Calculate Score
+        function executeExamSubmission() {
+            if (examSubmitted) return;
+            examSubmitted = true;
+            clearInterval(examTimerInterval);
+            closeSubmitModal();
+
+            let attempted = Object.keys(userAnswers).length;
+            let correctCount = 0;
+            let wrongCount = 0;
+
+            examQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] !== undefined) {
+                    if (userAnswers[idx] === q.answer) {
+                        correctCount++;
+                    } else {
+                        wrongCount++;
+                    }
+                }
+            });
+
+            let finalScore = correctCount;
+            let percentage = ((finalScore / 100) * 100).toFixed(2);
+
+            document.getElementById('exam-container').style.display = 'none';
+            document.getElementById('result-container').style.display = 'flex';
+
+            document.getElementById('res-attempted').innerText = attempted;
+            document.getElementById('res-correct').innerText = correctCount;
+            document.getElementById('res-wrong').innerText = wrongCount;
+            document.getElementById('res-score').innerText = `${finalScore} / 100`;
+            document.getElementById('res-percentage').innerText = `${percentage}%`;
+
+            const badge = document.getElementById('performance-message-badge');
+            let percentageNum = parseFloat(percentage);
+            if (percentageNum >= 90) {
+                badge.innerText = "Excellent (90%+)";
+                badge.className = "performance-badge perf-excellent";
+            } else if (percentageNum >= 75) {
+                badge.innerText = "Very Good (75-89%)";
+                badge.className = "performance-badge perf-very-good";
+            } else if (percentageNum >= 60) {
+                badge.innerText = "Good (60-74%)";
+                badge.className = "performance-badge perf-good";
+            } else if (percentageNum >= 40) {
+                badge.innerText = "Average (40-59%)";
+                badge.className = "performance-badge perf-average";
+            } else {
+                badge.innerText = "Needs Improvement (<40%)";
+                badge.className = "performance-badge perf-needs-improvement";
+            }
+
+            buildAnswerReviewList();
+        }
+
+        // Build Complete Answer Review List
+        function buildAnswerReviewList() {
+            const container = document.getElementById('review-cards-container');
+            container.innerHTML = '';
+
+            examQuestions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                let statusClass = "unattempted-item";
+                let statusText = "Not Attempted";
+
+                if (userAns !== undefined) {
+                    if (userAns === q.answer) {
+                        statusClass = "correct-item";
+                        statusText = "Correct";
+                    } else {
+                        statusClass = "wrong-item";
+                        statusText = "Wrong";
+                    }
+                }
+
+                const card = document.createElement('div');
+                card.className = `review-card ${statusClass}`;
+                card.innerHTML = `
+                    <div class="review-q-text">Q${idx + 1}: ${q.question}</div>
+                    <div class="review-meta">
+                        <span><b>Status:</b> ${statusText}</span>
+                        <span><b>Your Answer:</b> ${userAns !== undefined ? userAns : '<span style="color:var(--not-visited);">None</span>'}</span>
+                        <span><b>Correct Answer:</b> <span style="color:var(--success);">${q.answer}</span></span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
